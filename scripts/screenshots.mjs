@@ -60,6 +60,18 @@ async function clearPopups(page) {
       body { overflow: auto !important; }
     `,
   }).catch(() => {});
+  // Remove leftover full-screen dark overlays (the backdrop behind a closed pop-up)
+  await page.evaluate(() => {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    for (const el of document.querySelectorAll('body *')) {
+      const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'absolute') continue;
+      const r = el.getBoundingClientRect();
+      const coversScreen = r.width >= vw * 0.9 && r.height >= vh * 0.9;
+      const tinted = cs.backgroundColor.startsWith('rgba') && !cs.backgroundColor.endsWith(', 0)');
+      if (coversScreen && tinted && Number(cs.zIndex) > 0) el.style.display = 'none';
+    }
+  }).catch(() => {});
 }
 
 for (const site of sites) {
