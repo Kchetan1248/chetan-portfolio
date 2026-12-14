@@ -1,0 +1,44 @@
+name: Update site screenshots
+
+on:
+  push:
+    branches: [main]
+    paths: ['sites.json', 'scripts/screenshots.mjs', '.github/workflows/screenshots.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '30 3 * * 1'   # every Monday, so screenshots stay up to date
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Take screenshots
+        run: node scripts/screenshots.mjs
+      - name: Commit new screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images
+          if git diff --cached --quiet; then
+            echo "No changes"
+            echo "CHANGED=false" >> "$GITHUB_ENV"
+          else
+            git commit -m "Update site screenshots"
+            git push
+            echo "CHANGED=true" >> "$GITHUB_ENV"
+          fi
+      - name: Rebuild GitHub Pages
+        if: env.CHANGED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
