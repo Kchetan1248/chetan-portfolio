@@ -97,16 +97,23 @@
   }
   .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -18px rgba(28,27,25,.35); }
   .thumb {
-    height: 150px; display: flex; align-items: center; justify-content: center;
+    height: 200px; display: flex; align-items: center; justify-content: center;
     font-family: "Fraunces", serif; font-size: 2.6rem; font-weight: 700; color: #fff;
-    position: relative;
+    position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
   }
+  .thumb img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: top center;
+    transition: transform .4s ease;
+  }
+  .card:hover .thumb img { transform: scale(1.04); }
   .thumb.shopify { background: linear-gradient(135deg, #5e8e3e, #2f5a1f); }
   .thumb.wordpress { background: linear-gradient(135deg, #21759b, #0f3e56); }
   .thumb.custom { background: linear-gradient(135deg, #a26b35, #5c3a17); }
   .thumb .domain {
-    position: absolute; bottom: 12px; left: 16px; font-family: "Inter", sans-serif;
-    font-size: 0.78rem; font-weight: 500; opacity: 0.85;
+    position: absolute; bottom: 10px; left: 12px; z-index: 1; font-family: "Inter", sans-serif;
+    font-size: 0.75rem; font-weight: 500; background: rgba(28,27,25,.72); color: #fff;
+    padding: 3px 9px; border-radius: 6px;
   }
   .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
   .tag {
@@ -209,7 +216,7 @@
     <div class="grid" id="projects">
 
       <article class="card" data-type="shopify">
-        <div class="thumb shopify">RC<span class="domain">rolacase.com</span></div>
+        <div class="thumb shopify"><span class="initials">RC</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.rolacase.com%2F?w=800&amp;h=600" alt="Homepage of rolacase.com" loading="lazy" onerror="this.remove()"><span class="domain">rolacase.com</span></div>
         <div class="card-body">
           <span class="tag shopify">SHOPIFY</span>
           <h3>RolaCase</h3>
@@ -225,7 +232,7 @@
       </article>
 
       <article class="card" data-type="shopify">
-        <div class="thumb shopify">FD<span class="domain">furnessedesign.com.au</span></div>
+        <div class="thumb shopify"><span class="initials">FD</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Ffurnessedesign.com.au%2F?w=800&amp;h=600" alt="Homepage of furnessedesign.com.au" loading="lazy" onerror="this.remove()"><span class="domain">furnessedesign.com.au</span></div>
         <div class="card-body">
           <span class="tag shopify">SHOPIFY</span>
           <h3>Furnesse Design</h3>
@@ -241,7 +248,7 @@
       </article>
 
       <article class="card" data-type="shopify">
-        <div class="thumb shopify">DT<span class="domain">Dr Thind Homeopathy</span></div>
+        <div class="thumb shopify"><span class="initials">DT</span><span class="domain">Dr Thind Homeopathy</span></div>
         <div class="card-body">
           <span class="tag shopify">SHOPIFY</span>
           <h3>Dr Thind Homeopathy</h3>
@@ -255,7 +262,7 @@
       </article>
 
       <article class="card" data-type="wordpress">
-        <div class="thumb wordpress">SA<span class="domain">sikh.com.au</span></div>
+        <div class="thumb wordpress"><span class="initials">SA</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fsikh.com.au%2F?w=800&amp;h=600" alt="Homepage of sikh.com.au" loading="lazy" onerror="this.remove()"><span class="domain">sikh.com.au</span></div>
         <div class="card-body">
           <span class="tag wordpress">WORDPRESS</span>
           <h3>Sikh.com.au</h3>
@@ -271,7 +278,7 @@
       </article>
 
       <article class="card" data-type="wordpress">
-        <div class="thumb wordpress">AT<span class="domain">atomtechservices.com.au</span></div>
+        <div class="thumb wordpress"><span class="initials">AT</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fatomtechservices.com.au%2F?w=800&amp;h=600" alt="Homepage of atomtechservices.com.au" loading="lazy" onerror="this.remove()"><span class="domain">atomtechservices.com.au</span></div>
         <div class="card-body">
           <span class="tag wordpress">WORDPRESS</span>
           <h3>Atom Tech Services</h3>
@@ -286,7 +293,7 @@
       </article>
 
       <article class="card" data-type="custom">
-        <div class="thumb custom">MS<span class="domain">mr-sassy.com</span></div>
+        <div class="thumb custom"><span class="initials">MS</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fmr-sassy.com%2F?w=800&amp;h=600" alt="Homepage of mr-sassy.com" loading="lazy" onerror="this.remove()"><span class="domain">mr-sassy.com</span></div>
         <div class="card-body">
           <span class="tag custom">CUSTOM</span>
           <h3>M.R. Sassy IT Solutions</h3>
@@ -301,7 +308,7 @@
       </article>
 
       <article class="card" data-type="custom">
-        <div class="thumb custom">MO<span class="domain">multiops.com</span></div>
+        <div class="thumb custom"><span class="initials">MO</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fmultiops.com%2F?w=800&amp;h=600" alt="Homepage of multiops.com" loading="lazy" onerror="this.remove()"><span class="domain">multiops.com</span></div>
         <div class="card-body">
           <span class="tag custom">CUSTOM</span>
           <h3>MultiOps IT Solutions</h3>
@@ -316,7 +323,7 @@
       </article>
 
       <article class="card" data-type="custom">
-        <div class="thumb custom">MI<span class="domain">multiops.in</span></div>
+        <div class="thumb custom"><span class="initials">MI</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fmultiops.in%2F?w=800&amp;h=600" alt="Homepage of multiops.in" loading="lazy" onerror="this.remove()"><span class="domain">multiops.in</span></div>
         <div class="card-body">
           <span class="tag custom">CUSTOM</span>
           <h3>Multi Ops India</h3>
